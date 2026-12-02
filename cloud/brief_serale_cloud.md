@@ -36,8 +36,14 @@ SOSTITUZIONI che prevalgono sul file:
   Gli script si eseguono da scripts/ del repository.
 - TCX nuovi: considera nuovi i TCX scaricati con data di ieri o di oggi (niente _processati.log).
 - Passo 2: se serve generare un nuovo Piano_S*, NON salvarlo in DRIVE: mettilo solo in DRIVE/cloud-test.
-- Passo 2-bis (input da telefono): leggi la pagina ufficiale https://claude.ai/artifact/1W8zYW8EhrTRrJ2xrLKHXZ
-  SOLO in lettura (action "read"), per recepire le modifiche fatte dal telefono. Non ripubblicarla mai.
+- Passo 2-bis (input da telefono), tre fonti:
+  1. i file di oggi e di ieri in DRIVE/decisioni-telefono (variazioni e decisioni approvate dal telefono con
+     la procedura cloud/comandi_telefono.md): applicale e riportale nel brief; le decisioni approvate o
+     rifiutate vanno nella sezione Decisioni richieste come "deciso da telefono";
+  2. l'artefatto di PROVA (url in DRIVE/cloud-test/artifact_url.txt), righe marcate [TELEFONO];
+  3. la pagina ufficiale https://claude.ai/artifact/1W8zYW8EhrTRrJ2xrLKHXZ SOLO in lettura (action "read"),
+     per le modifiche fatte con il vecchio flusso. Non ripubblicarla mai.
+  Al publish della PAGINA di prova conserva le righe [TELEFONO] dei giorni ancora nella finestra.
 - Decisioni_Atleta.md, peso.csv, wellness.csv, i Piano_* e tutto il resto di DRIVE: SOLO lettura.
 
 ## C. Consegna di prova (sostituisce il Passo 5)

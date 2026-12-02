@@ -25,3 +25,4 @@ Il refresh token Withings ruota a ogni rinnovo: lo script lo riscrive in `within
 - `cloud/garmin_restore.py`: ricrea i token Garmin dalla variabile GARMIN_TOKENS_B64.
 - `cloud/prova_minima.md`: prova tecnica (superata il 02/12/2026).
 - `cloud/brief_serale_cloud.md`: brief serale di prova in parallelo; scrive solo in cloud-test e su un artefatto di prova.
+- `cloud/comandi_telefono.md`: procedura dei comandi da telefono (copia su Drive in pers-trainer).
