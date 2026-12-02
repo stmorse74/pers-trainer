@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 withings_weight.py - Legge le pesate dall'API ufficiale Withings e le aggiunge a peso.csv
-(formato TrainerStefano: data,kg,note), con le stesse regole di mfp_weight_export.py:
+(formato TrainerStefano: data,kg,grasso_pct,muscolo_kg,acqua_pct,note; rispetta l'intestazione del file), con le stesse regole di mfp_weight_export.py:
 preserva i commenti '#', non sovrascrive le date gia' presenti, aggiunge solo le nuove.
 
 Sostituisce MyFitnessPal come fonte del peso per la versione cloud (sessione 16, The Core).
@@ -109,49 +109,72 @@ def access_token(token_file):
     return body["access_token"]
 
 
+DEFAULT_COLS = ["data", "kg", "grasso_pct", "muscolo_kg", "acqua_pct", "note"]
+# Tipi di misura Withings: 1 peso kg, 6 grasso %, 76 massa muscolare kg, 77 acqua kg
+TYPES = "1,6,76,77"
+
+
 def fetch_weights(token, start, end):
-    """{iso_date: kg} con l'ultima pesata del giorno."""
+    """{iso_date: {"kg", "grasso_pct", "muscolo_kg", "acqua_pct"}} dall'ultima pesata completa del giorno."""
     out, offset = {}, None
     while True:
-        data = {"action": "getmeas", "meastype": 1, "category": 1,
+        data = {"action": "getmeas", "meastypes": TYPES, "category": 1,
                 "startdate": int(datetime.combine(start, datetime.min.time()).timestamp()),
                 "enddate": int(datetime.combine(end + timedelta(days=1), datetime.min.time()).timestamp())}
         if offset:
             data["offset"] = offset
         body = post(MEASURE_URL, data, token)
         for grp in sorted(body.get("measuregrps", []), key=lambda g: g["date"]):
-            for m in grp.get("measures", []):
-                if m.get("type") == 1:
-                    d = datetime.fromtimestamp(grp["date"]).date().isoformat()
-                    out[d] = round(m["value"] * (10 ** m["unit"]), 1)
+            v = {m["type"]: m["value"] * (10 ** m["unit"]) for m in grp.get("measures", [])}
+            if 1 not in v:
+                continue
+            kg = round(v[1], 1)
+            row = {"kg": kg, "grasso_pct": "", "muscolo_kg": "", "acqua_pct": ""}
+            if 6 in v:
+                row["grasso_pct"] = f"{v[6]:.1f}"
+            if 76 in v:
+                row["muscolo_kg"] = f"{v[76]:.1f}"
+            if 77 in v and v[1]:
+                row["acqua_pct"] = f"{v[77] / v[1] * 100:.1f}"
+            d = datetime.fromtimestamp(grp["date"]).date().isoformat()
+            prev = out.get(d)
+            if prev is None or sum(1 for k in row if row[k] != "") >= sum(1 for k in prev if prev[k] != ""):
+                out[d] = row
         if not body.get("more"):
             return out
         offset = body.get("offset")
 
 
 def read_existing(csv_path):
-    comments, data = [], {}
-    if csv_path.exists():
-        for line in csv_path.read_text(encoding="utf-8").splitlines():
-            t = line.strip()
-            if not t:
-                continue
-            if t.startswith("#"):
-                comments.append(t); continue
-            parts = [c.strip() for c in t.split(",")]
-            if parts[0].lower() in ("data", "date"):
-                continue
-            try:
-                d = date.fromisoformat(parts[0]); kg = float(parts[1].replace(",", "."))
-            except (ValueError, IndexError):
-                continue
-            data[d.isoformat()] = (round(kg, 1), parts[2] if len(parts) >= 3 else "")
-    return comments, data
+    """(cols, comments, {iso: {col: valore}}) rispettando l'intestazione del file."""
+    cols, comments, data = list(DEFAULT_COLS), [], {}
+    if not csv_path.exists():
+        return cols, comments, data
+    for line in csv_path.read_text(encoding="utf-8").splitlines():
+        t = line.strip()
+        if not t:
+            continue
+        if t.startswith("#"):
+            comments.append(t); continue
+        parts = [c.strip() for c in t.split(",")]
+        if parts[0].lower() in ("data", "date"):
+            cols = [c.lower() for c in parts]; continue
+        try:
+            d = date.fromisoformat(parts[0]); float(parts[1].replace(",", "."))
+        except (ValueError, IndexError):
+            continue
+        row = {c: (parts[i] if i < len(parts) else "") for i, c in enumerate(cols)}
+        if len(parts) > len(cols):                     # virgole dentro la nota
+            row[cols[-1]] = ",".join(parts[len(cols) - 1:])
+        data[d.isoformat()] = row
+    return cols, comments, data
 
 
-def write_csv(csv_path, comments, data):
-    lines = ["data,kg,note"] + comments + [
-        f"{d},{data[d][0]:.1f},{data[d][1]}" for d in sorted(data)]
+def write_csv(csv_path, cols, comments, data):
+    lines = [",".join(cols)] + comments
+    for d in sorted(data):
+        r = data[d]
+        lines.append(",".join(str(r.get(c, "")) if c != "data" else d for c in cols))
     csv_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -172,7 +195,7 @@ def main():
             return 3
 
     csv_path = Path(args.csv)
-    comments, existing = read_existing(csv_path)
+    cols, comments, existing = read_existing(csv_path)
     start = (max(date.fromisoformat(d) for d in existing) - timedelta(days=RECHECK_DAYS)
              if existing else date.fromisoformat(HISTORY_START))
     try:
@@ -182,10 +205,12 @@ def main():
         log("Errore Withings:", e)
         return 3
     new = 0
-    for d, kg in weights.items():
+    for d, w in weights.items():
         if d not in existing:              # non sovrascrive date e note esistenti
-            existing[d] = (kg, "withings"); new += 1
-    write_csv(csv_path, comments, existing)
+            row = {"data": d, "note": "withings"}
+            row.update({k: (f"{v:.1f}" if k == "kg" else v) for k, v in w.items()})
+            existing[d] = row; new += 1
+    write_csv(csv_path, cols, comments, existing)
     log(f"Nuove pesate: {new} | Totale: {len(existing)} | File: {csv_path}")
     return 0
 

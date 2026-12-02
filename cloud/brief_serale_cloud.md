@@ -10,17 +10,18 @@ DRIVE = cartella Google Drive "The Core Personale/pers-trainer" (connettore Goog
 Non stampare mai token, secret o il contenuto di _auth nel log della sessione.
 
 ## A. Dati (script del repository)
-1. `python -m pip install -r requirements.txt`
-2. `python cloud/garmin_restore.py`
+1. `$PY -m venv SCRATCH/venv && SCRATCH/venv/bin/python -m pip install -q -r requirements.txt`
+   (ambiente virtuale: il setuptools di sistema rompe l'installazione di fitparse). Da qui in poi PY = SCRATCH/venv/bin/python
+2. `$PY cloud/garmin_restore.py`
 3. Wellness 8 giorni:
-   `python scripts/garmin_wellness.py --days 7 --out SCRATCH/wellness.csv`
+   `$PY scripts/garmin_wellness.py --days 7 --out SCRATCH/wellness.csv`
 4. TCX ultimi 2 giorni:
-   `TCX_OUT_DIR=SCRATCH/Allenamenti TCX_LOOKBACK_DAYS=2 TCX_LOG=SCRATCH/tcx.log python scripts/garmin_tcx_export.py`
+   `TCX_OUT_DIR=SCRATCH/Allenamenti TCX_LOOKBACK_DAYS=2 TCX_LOG=SCRATCH/tcx.log $PY scripts/garmin_tcx_export.py`
 5. FIT ultimi 3 giorni:
-   `python scripts/garmin_fit_download.py --days 3 --out-dir SCRATCH/Allenamenti/fit`
+   `$PY scripts/garmin_fit_download.py --days 3 --out-dir SCRATCH/Allenamenti/fit`
 6. Peso: scarica da DRIVE/_auth il file withings_token_*.json più recente in SCRATCH/withings_token.json, scarica
    DRIVE/peso.csv in SCRATCH/peso.csv, poi
-   `python scripts/withings_weight.py --csv SCRATCH/peso.csv --token-file SCRATCH/withings_token.json`
+   `$PY scripts/withings_weight.py --csv SCRATCH/peso.csv --token-file SCRATCH/withings_token.json`
    Carica SUBITO il token ruotato in DRIVE/_auth come withings_token_<AAAAMMGG_HHMM>.json e metti nel cestino
    i withings_token_*.json più vecchi creati dai giri precedenti. Senza questo passo il giro di domani fallisce.
 7. Se un passo fallisce (429, token scaduto, dominio bloccato) NON fermarti: prosegui con i dati disponibili
@@ -43,7 +44,7 @@ SOSTITUZIONI che prevalgono sul file:
 1. Componi il brief in markdown con la stessa struttura del Passo 5 in SCRATCH/src.md e copialo in
    SCRATCH/brief_corrente.md.
 2. Scrivi SCRATCH/artifact_giorni.json come da Passo 5 e genera la pagina:
-   `python scripts/make_trainer_artifact.py SCRATCH/artifact_giorni.json SCRATCH/trainer_stefano.html`
+   `$PY scripts/make_trainer_artifact.py SCRATCH/artifact_giorni.json SCRATCH/trainer_stefano.html`
 3. Artefatto di PROVA: leggi in DRIVE/cloud-test il file artifact_url.txt.
    - Se esiste: action "read" su quell'url, poi publish di SCRATCH/trainer_stefano.html sullo STESSO url.
    - Se non esiste (primo giro): publish SENZA url con titolo "Trainer Stefano – prova cloud", icona "running",
