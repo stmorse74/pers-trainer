@@ -14,6 +14,8 @@ files = json.loads(base64.b64decode(raw).decode("utf-8"))
 dest = Path.home() / ".garminconnect"
 dest.mkdir(parents=True, exist_ok=True)
 for name, content in files.items():
+    if isinstance(content, dict):          # ConvertTo-Json di PowerShell: testo nel campo "value"
+        content = content.get("value", "")
     p = dest / Path(name).name
     p.write_text(content, encoding="utf-8")
     os.chmod(p, 0o600)
