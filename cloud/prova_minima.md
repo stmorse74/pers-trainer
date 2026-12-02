@@ -3,7 +3,7 @@
 Istruzioni per l'attività pianificata di prova. Scrive SOLO in pers-trainer/cloud-test su Google Drive.
 Non tocca peso.csv, wellness.csv, l'artefatto ufficiale né altri file del trainer sul PC.
 
-1. `pip install -r requirements.txt`
+1. `python -m pip install -r requirements.txt` (non `pip`: punta a un altro interprete)
 2. `python cloud/garmin_restore.py`
 3. `python scripts/garmin_fit_download.py --days 3 --out-dir /tmp/fit`
 4. Withings: leggi con il connettore Google Drive il file più recente in pers-trainer/_auth il cui nome
