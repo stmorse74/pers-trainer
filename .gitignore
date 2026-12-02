@@ -2,6 +2,7 @@
 *config*.json
 .garminconnect/
 *token*
+!cloud/restore_garmin_tokens.py
 withings_token.json
 withings_app.json
 _auth/
