@@ -3,7 +3,7 @@
 Istruzioni per l'attività pianificata di prova. SCRATCH è la cartella scratchpad della sessione indicata nel system prompt: usala al posto di /tmp, perché il caricamento su Drive per riferimento funziona solo da lì. Scrive SOLO in pers-trainer/cloud-test su Google Drive.
 Non tocca peso.csv, wellness.csv, l'artefatto ufficiale né altri file del trainer sul PC.
 
-1. `$PY -m venv SCRATCH/venv && SCRATCH/venv/bin/python -m pip install -q -r requirements.txt`
+1. `python -m venv SCRATCH/venv && SCRATCH/venv/bin/python -m pip install -q -r requirements.txt`
    (ambiente virtuale: il setuptools di sistema rompe l'installazione di fitparse). Da qui in poi PY = SCRATCH/venv/bin/python
 2. `$PY cloud/garmin_restore.py`
 3. `$PY scripts/garmin_fit_download.py --days 3 --out-dir SCRATCH/fit`

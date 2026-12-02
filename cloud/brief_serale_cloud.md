@@ -10,7 +10,7 @@ DRIVE = cartella Google Drive "The Core Personale/pers-trainer" (connettore Goog
 Non stampare mai token, secret o il contenuto di _auth nel log della sessione.
 
 ## A. Dati (script del repository)
-1. `$PY -m venv SCRATCH/venv && SCRATCH/venv/bin/python -m pip install -q -r requirements.txt`
+1. `python -m venv SCRATCH/venv && SCRATCH/venv/bin/python -m pip install -q -r requirements.txt`
    (ambiente virtuale: il setuptools di sistema rompe l'installazione di fitparse). Da qui in poi PY = SCRATCH/venv/bin/python
 2. `$PY cloud/garmin_restore.py`
 3. Wellness 8 giorni:
