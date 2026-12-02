@@ -15,7 +15,8 @@ AUTENTICAZIONE (OAuth2 Withings)
      Apre il link di autorizzazione, incolli il "code" ricevuto, salva il refresh token.
   2) Uso normale:
        py withings_weight.py --csv peso.csv
-  Credenziali lette da variabili d'ambiente (mai nel codice, mai nel repository):
+  Credenziali lette da variabili d'ambiente oppure dal file _auth/withings_app.json
+  (mai nel codice, mai nel repository):
        WITHINGS_CLIENT_ID, WITHINGS_CLIENT_SECRET, WITHINGS_REDIRECT_URI
        WITHINGS_REFRESH_TOKEN  (oppure file indicato da --token-file)
   ATTENZIONE: Withings ruota il refresh token a ogni rinnovo. Lo script scrive sempre
@@ -37,10 +38,17 @@ def log(*a):
     print(*a, file=sys.stderr)
 
 
+APP_FILE = os.path.join("_auth", "withings_app.json")
+
+
 def env(name):
-    v = os.getenv(name, "").strip()
+    """Prima la variabile d'ambiente, poi il file _auth/withings_app.json (fuori dal repository)."""
+    v = os.getenv(name, "").strip().strip('"').strip("'")
+    if not v and os.path.exists(APP_FILE):
+        with open(APP_FILE, encoding="utf-8-sig") as f:
+            v = str(json.load(f).get(name, "")).strip().strip('"').strip("'")
     if not v:
-        log(f"Variabile d'ambiente mancante: {name}")
+        log(f"Valore mancante: {name} (variabile d'ambiente o {APP_FILE})")
         sys.exit(2)
     return v
 
@@ -155,7 +163,13 @@ def main():
     args = ap.parse_args()
 
     if args.init:
-        return do_init(args.token_file)
+        try:
+            return do_init(args.token_file)
+        except Exception as e:  # noqa: BLE001
+            log("Autorizzazione non riuscita:", e)
+            log("Se dice 'invalid client id/secret': controlla il secret in", APP_FILE,
+                "e rilancia --init (il code precedente non vale piu').")
+            return 3
 
     csv_path = Path(args.csv)
     comments, existing = read_existing(csv_path)
