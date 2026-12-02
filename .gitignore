@@ -2,6 +2,7 @@
 *config*.json
 .garminconnect/
 *token*
+withings_token.json
 *.cookie*
 .env
 # Dati personali: stanno su Google Drive, non qui

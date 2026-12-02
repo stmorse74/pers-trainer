@@ -13,3 +13,7 @@ Regole (DEC-015, DEC-016):
 - niente contenuti di lavoro.
 
 Stato: copia degli script del PC, non ancora adattati al cloud. Il sistema ufficiale resta quello sul PC fino al superamento della prova in parallelo.
+
+## Withings (peso)
+`scripts/withings_weight.py` legge le pesate dall'API ufficiale Withings e sostituisce MyFitnessPal per il cloud.
+Il refresh token Withings ruota a ogni rinnovo: lo script lo riscrive in `withings_token.json`, che chi esegue deve conservare.
