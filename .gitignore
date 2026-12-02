@@ -1,4 +1,4 @@
-# Credenziali e sessioni: mai nel repository (DEC-016)
+# Credenziali e sessioni: mai nel repository (DEC-017)
 *config*.json
 .garminconnect/
 *token*
