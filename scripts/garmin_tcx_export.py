@@ -30,7 +30,7 @@ CONFIG_PATH = SCRIPT_DIR / "garmin_config.json"
 TOKENSTORE = os.path.expanduser("~/.garminconnect")
 DEFAULT_LOOKBACK_DAYS = 2
 
-LOG_PATH = SCRIPT_DIR / "garmin_tcx_export.log"
+LOG_PATH = Path(os.getenv("TCX_LOG", str(SCRIPT_DIR / "garmin_tcx_export.log")))
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s  %(levelname)-7s  %(message)s",
@@ -43,11 +43,16 @@ log = logging.getLogger("garmin_tcx")
 
 
 def load_config() -> dict:
-    if not CONFIG_PATH.exists():
-        log.error("File di configurazione non trovato: %s", CONFIG_PATH)
-        sys.exit(2)
-    with open(CONFIG_PATH, "r", encoding="utf-8") as f:
-        cfg = json.load(f)
+    """Config opzionale: nel cloud non c'e' garmin_config.json e si usano solo i token salvati.
+    Variabili TCX_OUT_DIR e TCX_LOOKBACK_DAYS sostituiscono output_dir e lookback_days."""
+    cfg = {}
+    if CONFIG_PATH.exists():
+        with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+            cfg = json.load(f)
+    if os.getenv("TCX_OUT_DIR"):
+        cfg["output_dir"] = os.getenv("TCX_OUT_DIR")
+    if os.getenv("TCX_LOOKBACK_DAYS"):
+        cfg["lookback_days"] = os.getenv("TCX_LOOKBACK_DAYS")
     out_dir = Path(cfg.get("output_dir", str(SCRIPT_DIR / "tcx"))).expanduser()
     out_dir.mkdir(parents=True, exist_ok=True)
     cfg["output_dir"] = out_dir

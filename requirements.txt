@@ -1,2 +1,3 @@
 garminconnect
 myfitnesspal
+fitparse

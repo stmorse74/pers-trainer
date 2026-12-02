@@ -17,3 +17,11 @@ Stato: copia degli script del PC, non ancora adattati al cloud. Il sistema uffic
 ## Withings (peso)
 `scripts/withings_weight.py` legge le pesate dall'API ufficiale Withings e sostituisce MyFitnessPal per il cloud.
 Il refresh token Withings ruota a ogni rinnovo: lo script lo riscrive in `withings_token.json`, che chi esegue deve conservare.
+
+## Analisi e consegna (copiati dal PC il 02/12/2026)
+`tcx_analyze.py`, `metrics_advanced.py`, `peso_analyze.py`, `make_trainer_artifact.py`, `trainer_esercizi.py`, `make_brief_html.py`.
+
+## Cloud
+- `cloud/garmin_restore.py`: ricrea i token Garmin dalla variabile GARMIN_TOKENS_B64.
+- `cloud/prova_minima.md`: prova tecnica (superata il 02/12/2026).
+- `cloud/brief_serale_cloud.md`: brief serale di prova in parallelo; scrive solo in cloud-test e su un artefatto di prova.
