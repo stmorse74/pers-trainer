@@ -1,0 +1,15 @@
+# Credenziali e sessioni: mai nel repository (DEC-016)
+*config*.json
+.garminconnect/
+*token*
+*.cookie*
+.env
+# Dati personali: stanno su Google Drive, non qui
+*.csv
+*.fit
+*.tcx
+Allenamenti/
+# Rumore
+*.log
+__pycache__/
+.brief_tmp/
