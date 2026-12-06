@@ -12,7 +12,7 @@ Regole (DEC-015, DEC-017):
 - niente dati personali (csv, fit, tcx): stanno su Google Drive;
 - niente contenuti di lavoro.
 
-Stato: copia degli script del PC, non ancora adattati al cloud. Il sistema ufficiale resta quello sul PC fino al superamento della prova in parallelo.
+Stato: dal 06/12/2026 il brief serale ufficiale gira in cloud; sul PC resta solo l'allineamento del calendario Garmin.
 
 ## Withings (peso)
 `scripts/withings_weight.py` legge le pesate dall'API ufficiale Withings e sostituisce MyFitnessPal per il cloud.
@@ -24,5 +24,5 @@ Il refresh token Withings ruota a ogni rinnovo: lo script lo riscrive in `within
 ## Cloud
 - `cloud/garmin_restore.py`: ricrea i token Garmin dalla variabile GARMIN_TOKENS_B64.
 - `cloud/prova_minima.md`: prova tecnica (superata il 02/12/2026).
-- `cloud/brief_serale_cloud.md`: brief serale di prova in parallelo; scrive solo in cloud-test e su un artefatto di prova.
+- `cloud/brief_serale_cloud.md`: brief serale UFFICIALE dal 06/12/2026 (pagina ufficiale, file vivi su Drive sostituiti con la regola del punto 0).
 - `cloud/comandi_telefono.md`: procedura dei comandi da telefono (copia su Drive in pers-trainer).

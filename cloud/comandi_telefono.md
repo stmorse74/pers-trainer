@@ -1,10 +1,10 @@
-# Comandi da telefono del trainer (prova in parallelo, DEC-015)
+# Comandi da telefono del trainer (DEC-015, ufficiale dal 06/12/2026)
 
 Procedura per le sessioni dal telefono. Vale per i comandi "varia ...", "brief serale", "rigenera brief",
 "approvo" e "rifiuto". Usa la skill trainer-stefano e solo il connettore Google Drive.
 DRIVE = cartella Google Drive "The Core Personale/pers-trainer".
-PAGINA = artefatto di prova, il cui indirizzo è in DRIVE/cloud-test/artifact_url.txt.
-Finché il cloud non diventa ufficiale non toccare MAI la pagina ufficiale 1W8zYW8EhrTRrJ2xrLKHXZ.
+PAGINA = pagina ufficiale "Trainer Stefano", https://claude.ai/artifact/1W8zYW8EhrTRrJ2xrLKHXZ
+(l'artefatto di prova e DRIVE/cloud-test non si usano più).
 
 ## Contesto da leggere prima di rispondere (in quest'ordine, senza dirlo all'utente)
 1. PAGINA con lo strumento Artifact, action "read": piano di oggi e dei prossimi giorni, grammature in vigore.
@@ -24,7 +24,8 @@ Esempi: "varia pranzo di oggi, non ho le uova, metti un equivalente";
 3. Rispondi con una tabella breve: cosa cambia, cosa resta uguale, effetto su kcal e proteine del giorno.
    Chiudi con: "Confermi?".
 4. Solo dopo un sì esplicito:
-   a. ripubblica la PAGINA sullo stesso url: modifica l'HTML letto cambiando solo le righe interessate,
+   a. ripubblica la PAGINA sullo stesso url (se il publish è rifiutato per conflitto di versione,
+      rileggi la PAGINA e riapplica la variazione): modifica l'HTML letto cambiando solo le righe interessate,
       mantieni struttura e stile; la riga "Aggiornato" in alto inizia con "[TELEFONO]"; nel blocco
       "Da ricordare" del giorno aggiungi "[TELEFONO gg/mm hh:mm] <cosa è cambiato e perché>";
    b. crea in DRIVE/decisioni-telefono il file AAAAMMGG_HHMM_<tema>.md con: data e ora, richiesta in parole
@@ -33,7 +34,7 @@ Esempi: "varia pranzo di oggi, non ho le uova, metti un equivalente";
    Se l'utente dice no o chiede un'altra soluzione, torna al punto 2. Nessuna scrittura senza sì.
 
 ## "brief serale"
-Leggi in DRIVE/cloud-test il brief-serale-test_*.md più recente e leggilo in modo discorsivo:
+Leggi in DRIVE/Brief_archivio il Brief_*.md più recente e leggilo in modo discorsivo:
 seduta di domani, pasti, peso, prontezza, decisioni richieste. Niente tabelle lette cella per cella,
 niente simboli né percorsi. Poi elenca le decisioni richieste una alla volta: per ciascuna l'utente
 può dire "approvo", "rifiuto", "passa" o "basta".
