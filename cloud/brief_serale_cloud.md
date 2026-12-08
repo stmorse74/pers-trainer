@@ -32,13 +32,29 @@ aggiungi _rev_HHMM.
 ## A. Dati (script del repository)
 1. `python -m venv SCRATCH/venv && SCRATCH/venv/bin/python -m pip install -q -r requirements.txt`
    (ambiente virtuale: il setuptools di sistema rompe l'installazione di fitparse). Da qui in poi PY = SCRATCH/venv/bin/python
-2. `$PY cloud/garmin_restore.py`
+2. Token Garmin: cerca in DRIVE/_auth i file garmin_token_*.json (non nel cestino). Se ce ne sono, scarica il
+   più recente per nome in SCRATCH/garmin_token.json, poi
+   `$PY cloud/garmin_restore.py --from-file SCRATCH/garmin_token.json`
+   Se non ce ne sono: `$PY cloud/garmin_restore.py` (usa solo la variabile GARMIN_TOKENS_B64).
+   Lo script sceglie da solo la fonte con il token emesso più di recente (file di Drive o variabile) e lo
+   scrive nell'esito: riporta la fonte scelta. Se dopo il ripristino i passi 3-5 falliscono TUTTI per
+   autenticazione e le fonti erano due, riprova UNA volta con l'altra fonte (`--source env` oppure
+   `--source file`) e ripeti i passi 3-5. Mai più di un secondo tentativo.
 3. Wellness 8 giorni:
    `$PY scripts/garmin_wellness.py --days 7 --out SCRATCH/wellness.csv`
 4. TCX ultimi 3 giorni:
    `TCX_OUT_DIR=SCRATCH/Allenamenti TCX_LOOKBACK_DAYS=3 TCX_LOG=SCRATCH/tcx.log $PY scripts/garmin_tcx_export.py`
 5. FIT ultimi 3 giorni:
    `$PY scripts/garmin_fit_download.py --days 3 --out-dir SCRATCH/Allenamenti/fit`
+5-bis. Salvataggio del token Garmin (Garmin ruota il refresh token a ogni rinnovo: senza questo passo il giro
+   di domani fallisce). Solo se almeno uno dei passi 3-5 è riuscito:
+   `$PY cloud/garmin_save.py --out SCRATCH/garmin_token_new.json`
+   - uscita 0: carica SUBITO SCRATCH/garmin_token_new.json in DRIVE/_auth come
+     garmin_token_<AAAAMMGG_HHMM>.json (mime application/json, nessuna conversione), verifica la dimensione,
+     poi metti nel cestino i garmin_token_*.json più vecchi creati dai giri precedenti;
+   - uscita 3: token invariato, niente da caricare;
+   - uscita 2 o caricamento fallito: prosegui e segnalalo nell'esito come rischio per il giro di domani.
+   Se i passi 3-5 sono falliti tutti NON salvare nulla: il token in SCRATCH non è valido.
 6. Archivio attività: ogni TCX e FIT scaricato che non esiste già in DRIVE/Allenamenti (o DRIVE/Allenamenti/fit)
    con lo stesso nome va caricato lì. I file già presenti non si toccano.
 7. Peso: scarica da DRIVE/_auth il file withings_token_*.json più recente in SCRATCH/withings_token.json, scarica
