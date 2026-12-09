@@ -22,7 +22,9 @@ Il refresh token Withings ruota a ogni rinnovo: lo script lo riscrive in `within
 `tcx_analyze.py`, `metrics_advanced.py`, `peso_analyze.py`, `make_trainer_artifact.py`, `trainer_esercizi.py`, `make_brief_html.py`.
 
 ## Cloud
-- `cloud/garmin_restore.py`: ricrea i token Garmin dalla variabile GARMIN_TOKENS_B64.
+- `cloud/garmin_restore.py`: ricrea i token Garmin dal file salvato in DRIVE/_auth o dalla variabile GARMIN_TOKENS_B64 (vince il token emesso più di recente).
+- `cloud/garmin_save.py`: salva il token Garmin ruotato a fine giro (per DRIVE/_auth); sul PC, con `--b64-out`, prepara il valore di GARMIN_TOKENS_B64 dopo un nuovo login.
+  Il refresh token Garmin ruota a ogni rinnovo, come quello Withings: il token usato dal cloud non va riusato sul PC (e viceversa), altrimenti uno dei due smette di valere.
 - `cloud/prova_minima.md`: prova tecnica (superata il 02/12/2026).
 - `cloud/brief_serale_cloud.md`: brief serale UFFICIALE dal 06/12/2026 (pagina ufficiale, file vivi su Drive sostituiti con la regola del punto 0).
 - `cloud/comandi_telefono.md`: procedura dei comandi da telefono (copia su Drive in pers-trainer).
