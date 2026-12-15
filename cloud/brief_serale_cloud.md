@@ -91,6 +91,12 @@ SOSTITUZIONI che prevalgono sul file:
      scritta (APPROVATA / RIFIUTATA, "deciso da telefono gg/mm hh:mm"), aggiornando la riga IN ATTESA della
      stessa seduta se esiste. Riportale nel brief (sezione Decisioni richieste come "deciso da telefono").
   2. la PAGINA (action "read"): righe marcate [TELEFONO] dei giorni ancora nella finestra.
+  3. i file di DRIVE/appunti-telefono creati dopo l'ultimo Brief_*.md di DRIVE/Brief_archivio
+     (comando "appunti personal trainer", dal 15/12/2026). SEDUTA e PASTO entrano nella diagnosi
+     del giorno e nelle sezioni Allenamento, Prontezza o Piano alimentare; IDEA PIANO diventa una
+     voce di Decisioni richieste con opinione e proposta del trainer. Un file con ALERT va in testa
+     al brief. Gli appunti non sono decisioni: non vanno nel registro come APPROVATA o RIFIUTATA.
+     Nell'esito elenca i file letti. Non spostare né modificare i file della cartella.
   Al publish della PAGINA conserva le righe [TELEFONO] dei giorni ancora nella finestra. La riga "Aggiornato"
   la ricompone il brief, senza prefisso [TELEFONO].
 
