@@ -84,7 +84,7 @@ SOSTITUZIONI che prevalgono sul file:
   Prima di aggiungere una riga controlla che la stessa seduta o variazione non sia già nel registro.
 - Passo 2: un nuovo Piano_S* si salva in DRIVE (cartella principale) come file nuovo; la revisione di un Piano_S*
   esistente segue la regola del punto 0.
-- Passo 2-bis (input da telefono), due fonti:
+- Passo 2-bis (input da telefono), tre fonti:
   1. i file di DRIVE/decisioni-telefono con data di ieri o di oggi (variazioni e decisioni approvate dal
      telefono con la procedura DRIVE/comandi_telefono.md). Le variazioni vanno nel registro come
      INFORMATO (telefono); i file *_decisione.md vanno nel registro con la decisione di Stefano così com'è
